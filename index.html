@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سینا پره‌کاری | توسعه‌دهنده بک‌اند Python و Django</title>
+  <meta
+    name="description"
+    content="سینا پره‌کاری — توسعه‌دهنده بک‌اند Python و Django، دانشجوی مهندسی کامپیوتر دانشگاه تبریز. طراحی REST API، پایگاه‌داده رابطه‌ای، سرویس‌های مالی و دیپلوی با Docker."
+  />
+  <meta name="theme-color" content="#040706" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('sp_theme');
+        var savedLang = localStorage.getItem('sp_lang');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        if (savedLang === 'en' || savedLang === 'fa') {
+          document.documentElement.setAttribute('lang', savedLang);
+          document.documentElement.setAttribute('dir', savedLang === 'fa' ? 'rtl' : 'ltr');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Subtle emerald ambient spotlight -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sina Parekari Home">
+        <span class="brand-mark">SP</span>
+        <span class="brand-name" data-i18n="brandName">سینا پره‌کاری</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" data-i18n="navAbout">درباره من</a>
+        <a href="#work" data-i18n="navWork">پروژه‌ها</a>
+        <a href="#skills" data-i18n="navSkills">مهارت‌ها</a>
+        <a href="#contact" data-i18n="navContact">تماس</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark or light theme"
+          title="Dark / Light"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/>
+            <line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="4" y2="12"/>
+            <line x1="20" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="Switch language"
+        >
+          <span class="lang-option" data-lang-indicator="fa">فا</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-option" data-lang-indicator="en">EN</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <div class="container mobile-nav-inner">
+        <a href="#about" data-i18n="navAbout">درباره من</a>
+        <a href="#work" data-i18n="navWork">پروژه‌ها</a>
+        <a href="#skills" data-i18n="navSkills">مهارت‌ها</a>
+        <a href="#contact" data-i18n="navContact">تماس</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="availability">آماده همکاری پروژه‌ای و فریلنس</span>
+          </div>
+
+          <p class="hero-kicker mono" data-i18n="heroKicker">
+            PYTHON · DJANGO · BACKEND ENGINEERING
+          </p>
+
+          <h1 class="hero-title" data-i18n="heroTitle">
+            سینا پره‌کاری
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            توسعه‌دهنده بک‌اند و دانشجوی مهندسی کامپیوتر دانشگاه تبریز — طراحی و پیاده‌سازی REST APIهای پایدار، پایگاه‌داده‌های مقیاس‌پذیر و سیستم‌های تحت وب با Python و Django.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary" data-i18n="ctaPrimary">
+              شروع یک پروژه
+            </a>
+            <a href="#work" class="btn btn-secondary" data-i18n="ctaSecondary">
+              مشاهده نمونه‌کارها
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaEduLabel">تحصیلات</span>
+              <span class="meta-value" data-i18n="metaEduValue">دانشگاه تبریز (ترم ۷)</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaFocusLabel">تخصص اصلی</span>
+              <span class="meta-value" data-i18n="metaFocusValue">Django &amp; DRF</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaLangLabel">زبان‌ها</span>
+              <span class="meta-value" data-i18n="metaLangValue">فارسی · انگلیسی</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaModeLabel">همکاری</span>
+              <span class="meta-value" data-i18n="metaModeValue">دورکاری / فریلنس</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-frame">
+            <img
+              src="assets/portrait.jpg"
+              alt="Sina Parekari portrait"
+              class="portrait-img"
+              width="640"
+              height="640"
+            />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <span class="corner-mark cm-tl" aria-hidden="true"></span>
+            <span class="corner-mark cm-tr" aria-hidden="true"></span>
+            <span class="corner-mark cm-bl" aria-hidden="true"></span>
+            <span class="corner-mark cm-br" aria-hidden="true"></span>
+          </div>
+          <div class="portrait-caption mono">
+            <span>@sina.tmtr</span>
+            <span class="caption-dot" aria-hidden="true"></span>
+            <span data-i18n="portraitLocation">تبریز، ایران</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">01 //</span>
+          <h2 class="section-title" data-i18n="aboutTitle">درباره من</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story card reveal">
+            <p class="about-lead" data-i18n="aboutP1">
+              سینا پره‌کاری، توسعه‌دهنده بک‌اند Python و Django و دانشجوی کارشناسی مهندسی کامپیوتر دانشگاه تبریز (ترم ۷) هستم با تجربه عملی در توسعه RESTful API، طراحی پایگاه‌داده رابطه‌ای و پیاده‌سازی منطق‌های تجاری پیچیده.
+            </p>
+            <p class="about-text" data-i18n="aboutP2">
+              پلتفرم فول‌استک پیوند (PEYVAND) را برای مدیریت شبکه‌های فروش چندسطحی، فرآیندهای مالی، کیف پول دیجیتال و محاسبه پورسانت‌ها طراحی و توسعه داده‌ام.
+            </p>
+            <p class="about-text" data-i18n="aboutP3">
+              تمرکز من بر معماری بک‌اند، کدنویسی تمیز، بهینه‌سازی پایگاه‌داده و ساخت اپلیکیشن‌های تحت وب پایدار و قابل نگهداری است.
+            </p>
+            <div class="lang-pills">
+              <span class="lang-pill" data-i18n="langFa">فارسی — زبان مادری</span>
+              <span class="lang-pill" data-i18n="langEn">انگلیسی — Upper-Intermediate</span>
+            </div>
+          </div>
+
+          <div class="about-highlights reveal">
+            <div class="highlight-card card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="hlEduTitle">دانشجوی مهندسی کامپیوتر</h3>
+                <p data-i18n="hlEduDesc">مقطع کارشناسی در دانشگاه تبریز با پایه قوی در علوم کامپیوتر و طراحی سیستم.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="7" rx="2"/>
+                  <rect x="2" y="14" width="20" height="7" rx="2"/>
+                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="hlBackendTitle">تمرکز بر بک‌اند و API</h3>
+                <p data-i18n="hlBackendDesc">توسعه سرویس‌های ساختارمند، امن و مستند با Django، DRF و PostgreSQL.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="hlQualityTitle">کیفیت کد و معماری</h3>
+                <p data-i18n="hlQualityDesc">توجه ویژه به خوانایی کد، قابلیت نگهداری، حل مسئله و یادگیری مداوم.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services row for freelance clients -->
+        <div class="services-grid reveal">
+          <div class="service-card card">
+            <span class="service-num mono">01</span>
+            <h3 data-i18n="srv1Title">توسعه بک‌اند و REST API</h3>
+            <p data-i18n="srv1Desc">طراحی و پیاده‌سازی APIهای امن با معماری لایه سرویس، JWT، RBAC و مستندسازی Swagger/OpenAPI با Django REST Framework.</p>
+          </div>
+          <div class="service-card card">
+            <span class="service-num mono">02</span>
+            <h3 data-i18n="srv2Title">پایگاه‌داده و فرآیندهای مالی</h3>
+            <p data-i18n="srv2Desc">مدل‌سازی داده‌های رابطه‌ای در PostgreSQL، تراکنش‌های اتمی، اتصال درگاه پرداخت و پیاده‌سازی منطق‌های تجاری دقیق.</p>
+          </div>
+          <div class="service-card card">
+            <span class="service-num mono">03</span>
+            <h3 data-i18n="srv3Title">کانتینرسازی و دیپلوی</h3>
+            <p data-i18n="srv3Desc">آماده‌سازی و اجرای سرویس‌ها با Docker، Docker Compose، شبکه و Volume، همراه با پیکربندی Nginx و Gunicorn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Projects Section -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">02 //</span>
+          <h2 class="section-title" data-i18n="workTitle">پروژه‌ها و نمونه‌کارها</h2>
+        </div>
+
+        <div class="work-toolbar reveal">
+          <div class="filter-group" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">همه</button>
+            <button type="button" class="filter-btn" data-filter="fullstack" data-i18n="filterFullstack">فول‌استک</button>
+            <button type="button" class="filter-btn" data-filter="backend" data-i18n="filterBackend">بک‌اند و API</button>
+            <button type="button" class="filter-btn" data-filter="hardware" data-i18n="filterHardware">معماری و سخت‌افزار</button>
+          </div>
+
+          <a
+            href="https://github.com/SinaParekari"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link"
+          >
+            <span data-i18n="viewAllGithub">مشاهده همه در GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">03 //</span>
+          <h2 class="section-title" data-i18n="skillsTitle">مهارت‌ها و ابزارها</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Programming Languages -->
+          <div class="skill-group card reveal">
+            <div class="skill-group-header">
+              <span class="skill-badge mono">01 // LANG</span>
+              <h3 data-i18n="skillLangTitle">زبان‌های برنامه‌نویسی</h3>
+            </div>
+            <div class="skill-levels">
+              <div class="skill-level-row">
+                <span class="skill-level-name mono">Python</span>
+                <span class="skill-level-tag primary" data-i18n="lvlAdvanced">پیشرفته</span>
+              </div>
+              <div class="skill-level-row">
+                <span class="skill-level-name mono">Java</span>
+                <span class="skill-level-tag" data-i18n="lvlIntermediate">متوسط</span>
+              </div>
+              <div class="skill-level-row">
+                <span class="skill-level-name mono">JavaScript</span>
+                <span class="skill-level-tag" data-i18n="lvlBasic">مقدماتی</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend Development -->
+          <div class="skill-group card reveal">
+            <div class="skill-group-header">
+              <span class="skill-badge mono">02 // BACKEND</span>
+              <h3 data-i18n="skillBackendTitle">توسعه بک‌اند</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag primary">Django</span>
+              <span class="skill-tag primary">Django REST Framework</span>
+              <span class="skill-tag primary">RESTful API Design</span>
+              <span class="skill-tag">JWT Authentication</span>
+              <span class="skill-tag">RBAC</span>
+              <span class="skill-tag">Service-Layer Architecture</span>
+              <span class="skill-tag">Django ORM</span>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div class="skill-group card reveal">
+            <div class="skill-group-header">
+              <span class="skill-badge mono">03 // DATA</span>
+              <h3 data-i18n="skillDbTitle">پایگاه‌داده</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag primary">PostgreSQL</span>
+              <span class="skill-tag">SQLite</span>
+              <span class="skill-tag primary" data-i18n="tagDbDesign">طراحی پایگاه‌داده رابطه‌ای</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+
+          <!-- DevOps & Deployment -->
+          <div class="skill-group card reveal">
+            <div class="skill-group-header">
+              <span class="skill-badge mono">04 // DEVOPS</span>
+              <h3 data-i18n="skillDevopsTitle">DevOps و دیپلوی</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag primary">Docker</span>
+              <span class="skill-tag primary">Docker Compose</span>
+              <span class="skill-tag">Dockerfile</span>
+              <span class="skill-tag">Networking &amp; Volumes</span>
+              <span class="skill-tag">Nginx</span>
+              <span class="skill-tag">Gunicorn</span>
+              <span class="skill-tag">Containerization</span>
+            </div>
+          </div>
+
+          <!-- Frontend & Tools -->
+          <div class="skill-group card reveal">
+            <div class="skill-group-header">
+              <span class="skill-badge mono">05 // WEB &amp; TOOLS</span>
+              <h3 data-i18n="skillFrontendToolsTitle">فرانت‌اند و ابزارهای توسعه</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">HTML &amp; CSS</span>
+              <span class="skill-tag primary">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">Swagger / OpenAPI</span>
+            </div>
+          </div>
+
+          <!-- Computer Architecture & Hardware -->
+          <div class="skill-group card reveal">
+            <div class="skill-group-header">
+              <span class="skill-badge mono">06 // HARDWARE</span>
+              <h3 data-i18n="skillHwTitle">معماری کامپیوتر و سخت‌افزار</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag primary">Verilog HDL</span>
+              <span class="skill-tag">MIPS Single-Cycle</span>
+              <span class="skill-tag">MIPS Multi-Cycle</span>
+              <span class="skill-tag">Datapath &amp; Control Unit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card card reveal">
+          <div class="contact-content">
+            <span class="section-index mono">04 //</span>
+            <h2 class="contact-title" data-i18n="contactTitle">پروژه‌ای در ذهن دارید؟</h2>
+            <p class="contact-desc" data-i18n="contactDesc">
+              برای همکاری در پروژه‌های بک‌اند، طراحی REST API یا ساخت سیستم‌های تحت وب با Python و Django، خوشحال می‌شوم پیام بدهید.
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:sinaparekari@gmail.com" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span data-i18n="sendEmail">ارسال ایمیل</span>
+              </a>
+
+              <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-i18n="copyEmail">کپی کردن ایمیل</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <a href="mailto:sinaparekari@gmail.com" class="social-row">
+              <div class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div class="social-meta">
+                <span class="social-label" data-i18n="labelEmail">ایمیل</span>
+                <span class="social-value mono">sinaparekari@gmail.com</span>
+              </div>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="tel:+989147408391" class="social-row">
+              <div class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="social-meta">
+                <span class="social-label" data-i18n="labelPhone">تلفن</span>
+                <span class="social-value mono">+98 914 740 8391</span>
+              </div>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://github.com/SinaParekari"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-row"
+            >
+              <div class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+              </div>
+              <div class="social-meta">
+                <span class="social-label">GitHub</span>
+                <span class="social-value mono">@SinaParekari</span>
+              </div>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://instagram.com/sina.tmtr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-row"
+            >
+              <div class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </div>
+              <div class="social-meta">
+                <span class="social-label">Instagram</span>
+                <span class="social-value mono">@sina.tmtr</span>
+              </div>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerText">© ۱۴۰۵ سینا پره‌کاری — طراحی‌شده با تمرکز بر سادگی و خوانایی.</p>
+      <a href="#top" class="back-to-top mono" data-i18n="backToTop">بازگشت به بالا ↑</a>
+    </div>
+  </footer>
+
+  <!-- Copy toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
